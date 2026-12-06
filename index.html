@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вкусно — и точка. · сайт одного мема</title>
+<meta name="description" content="Фанатский сайт мема «Вкусно — и точка». Лор, каноны, генератор точек и точкомер. Одна фраза. Одна точка. Ноль возражений.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0b0a;
+    --panel: #16130f;
+    --panel-2: #1d1915;
+    --cream: #f5f0e4;
+    --muted: #a79e8f;
+    --gold: #ffc247;
+    --red: #e8402a;
+    --line: rgba(245, 240, 228, .13);
+    --display: 'Unbounded', system-ui, sans-serif;
+    --body: 'Manrope', system-ui, -apple-system, sans-serif;
+    --max: 1180px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; overflow-x: clip; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection { background: var(--gold); color: #14110d; }
+
+  a { color: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60vw 60vw at 85% -10%, rgba(232, 64, 42, .18), transparent 60%),
+      radial-gradient(50vw 50vw at 0% 35%, rgba(255, 194, 71, .10), transparent 60%);
+  }
+
+  /* ---------- header ---------- */
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(12, 11, 10, .72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: 70px;
+  }
+
+  .logo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+  .logo .dot { color: var(--red); font-size: 1.4em; line-height: 0; }
+
+  .nav-links {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  .nav-cta {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: #15110b;
+    padding: 10px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 194, 71, .28); }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    padding: clamp(56px, 9vw, 110px) 0 clamp(40px, 6vw, 70px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) auto;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 28px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 2px;
+    background: var(--red);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 7.4vw, 6.9rem);
+    line-height: .88;
+    letter-spacing: -.045em;
+    margin: 0;
+  }
+
+  h1 .line2 { display: block; white-space: nowrap; }
+
+  h1 .point {
+    display: inline-block;
+    width: .17em;
+    height: .17em;
+    border-radius: 50%;
+    background: var(--red);
+    margin-left: .06em;
+    vertical-align: baseline;
+    transform: translateY(-.02em);
+    box-shadow: 0 0 0 0 rgba(232, 64, 42, .55);
+    animation: stamp .9s cubic-bezier(.2, .9, .2, 1.4) .5s both, pointPulse 4s ease-in-out 1.6s infinite;
+  }
+
+  h1 .line2 .dash { color: var(--muted); }
+
+  @keyframes stamp {
+    0% { transform: translateY(-.02em) scale(0); opacity: 0; }
+    70% { transform: translateY(-.02em) scale(1.35); opacity: 1; }
+    100% { transform: translateY(-.02em) scale(1); opacity: 1; }
+  }
+  @keyframes pointPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232, 64, 42, .45); }
+    50% { box-shadow: 0 0 0 12px rgba(232, 64, 42, 0); }
+  }
+
+  .hero-sub {
+    max-width: 46ch;
+    margin: 30px 0 0;
+    color: var(--muted);
+    font-size: clamp(16px, 2vw, 19px);
+  }
+  .hero-sub strong { color: var(--cream); font-weight: 700; }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--body);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    padding: 15px 24px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .18s, background .2s, border-color .2s, color .2s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-gold { background: var(--gold); color: #15110b; }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255, 194, 71, .25); }
+  .btn-ghost { background: transparent; color: var(--cream); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--cream); }
+
+  /* hero stamp */
+
+  .hero-side {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .stamp-wrap {
+    position: relative;
+    width: min(340px, 78vw);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .stamp-ring {
+    position: absolute;
+    inset: 0;
+    animation: spin 22s linear infinite;
+  }
+  .stamp-ring text {
+    fill: var(--muted);
+    font-family: var(--display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .stamp-center {
+    width: 62%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #2a241c, #14110d 70%);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+  }
+  .stamp-center .big-dot {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 60px rgba(232, 64, 42, .5);
+  }
+  .stamp-center small {
+    position: absolute;
+    bottom: 22%;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- marquee ---------- */
+
+  .marquee {
+    background: var(--gold);
+    color: #14110d;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    overflow: hidden;
+    transform: rotate(-1.4deg) scale(1.02);
+    margin: 10px 0 0;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 26s linear infinite;
+  }
+  .marquee span {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(16px, 2.4vw, 22px);
+    letter-spacing: -.01em;
+    padding: 13px 0;
+    white-space: nowrap;
+  }
+  .marquee i { font-style: normal; opacity: .45; padding: 0 22px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+
+  section { padding: clamp(64px, 9vw, 120px) 0; }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(34px, 5vw, 58px);
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2rem, 5.4vw, 4.1rem);
+    line-height: .98;
+    letter-spacing: -.04em;
+    margin: 0;
+  }
+  h2 .accent { color: var(--gold); }
+
+  .section-note {
+    max-width: 34ch;
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0;
+  }
+
+  /* lore */
+
+  .lore-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .year-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: clamp(26px, 4vw, 44px);
+    position: relative;
+    overflow: hidden;
+  }
+  .year-card::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -80px;
+    bottom: -90px;
+    border-radius: 50%;
+    background: var(--red);
+    filter: blur(10px);
+    opacity: .16;
+  }
+  .year-card .year {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(4rem, 12vw, 8rem);
+    line-height: .85;
+    letter-spacing: -.05em;
+    margin: 0;
+  }
+  .year-card .year-label {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .lore-copy p { margin: 0 0 18px; color: var(--muted); font-size: 17px; }
+  .lore-copy p:last-child { margin-bottom: 0; }
+  .lore-copy .lead { color: var(--cream); font-size: clamp(18px, 2.3vw, 22px); font-weight: 500; line-height: 1.5; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 38px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .stat {
+    background: var(--bg);
+    padding: 22px 20px;
+  }
+  .stat b {
+    display: block;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+    letter-spacing: -.03em;
+    line-height: 1;
+  }
+  .stat span {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* cards */
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 28px 26px 30px;
+    display: flex;
+    flex-direction: column;
+    min-height: 250px;
+    transition: transform .25s ease, border-color .25s, background .25s;
+  }
+  .card:hover { transform: translateY(-5px); border-color: rgba(255, 194, 71, .5); background: var(--panel-2); }
+
+  .card .num {
+    font-family: var(--display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+  .card h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    margin: 0 0 12px;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .card .quote {
+    margin-top: auto;
+    padding-top: 22px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .card.featured {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #14110d;
+  }
+  .card.featured .num { color: rgba(20, 17, 13, .55); }
+  .card.featured p { color: rgba(20, 17, 13, .72); }
+  .card.featured .quote { color: #14110d; }
+  .card.featured:hover { background: #ffcf6b; border-color: #ffcf6b; }
+
+  /* generator */
+
+  .gen {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    padding: clamp(26px, 5vw, 56px);
+    position: relative;
+    overflow: hidden;
+  }
+  .gen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    opacity: .18;
+    pointer-events: none;
+    mask-image: radial-gradient(circle at 100% 0%, #000, transparent 70%);
+    -webkit-mask-image: radial-gradient(circle at 100% 0%, #000, transparent 70%);
+  }
+
+  .gen-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 34px;
+    position: relative;
+  }
+  .gen-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .chip:hover { color: var(--cream); border-color: var(--muted); }
+  .chip.active { background: var(--cream); color: #14110d; border-color: var(--cream); }
+
+  .gen-output {
+    position: relative;
+    min-height: 2.6em;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 .18em;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 5.2vw, 3.7rem);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    margin-bottom: 12px;
+  }
+  .gen-output .tail { color: var(--gold); white-space: nowrap; }
+  .gen-output .tail .pt { color: var(--red); }
+
+  .gen-hint { color: var(--muted); font-size: 14px; margin: 0 0 34px; min-height: 1.4em; }
+
+  .gen-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: relative;
+  }
+
+  .gen-history {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+  .gen-history .hist-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+  .hist-item {
+    font-size: 12px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+
+  /* point counter */
+
+  .pointometer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(28px, 5vw, 60px);
+  }
+  .pointometer h2 { margin-bottom: 18px; }
+  .pointometer p { color: var(--muted); max-width: 42ch; margin: 0 0 10px; }
+  .counter-line {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .counter-line b {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1;
+    letter-spacing: -.04em;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .counter-line span { color: var(--muted); font-size: 14px; }
+
+  .big-dot-btn {
+    position: relative;
+    width: clamp(190px, 30vw, 280px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: radial-gradient(circle at 35% 30%, #2b241b, #14110d 72%);
+    color: var(--cream);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: .02em;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    gap: 0;
+    transition: transform .15s ease, border-color .2s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .big-dot-btn:hover { border-color: rgba(255, 194, 71, .6); }
+  .big-dot-btn:active { transform: scale(.94); }
+  .big-dot-btn .core {
+    width: 46%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 70px rgba(232, 64, 42, .45);
+    transition: transform .15s ease;
+  }
+  .big-dot-btn:active .core { transform: scale(.86); }
+  .big-dot-btn .hint {
+    position: absolute;
+    bottom: 18%;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .reset {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--body);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    padding: 0;
+  }
+  .reset:hover { color: var(--cream); }
+
+  /* timeline */
+
+  .timeline { border-top: 1px solid var(--line); }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: clamp(18px, 4vw, 46px);
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .tl-year {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -.02em;
+    color: var(--gold);
+  }
+  .tl-text { color: var(--muted); font-size: 16px; }
+  .tl-text b { color: var(--cream); font-weight: 700; }
+
+  /* faq */
+
+  .faq { max-width: 820px; margin: 0 auto; }
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 4px 0;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 40px 22px 0;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(16px, 2.2vw, 19px);
+    letter-spacing: -.01em;
+    position: relative;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--body);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--gold);
+    transition: transform .2s;
+  }
+  details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  details .answer {
+    color: var(--muted);
+    padding: 0 40px 24px 0;
+    max-width: 62ch;
+  }
+
+  /* footer */
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 46px 0 40px;
+  }
+  .foot-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  footer .logo { font-size: 17px; margin-bottom: 12px; }
+  footer p { margin: 0; color: var(--muted); font-size: 13px; max-width: 44ch; }
+  .foot-right { text-align: right; font-size: 12px; color: var(--muted); line-height: 1.9; }
+  .foot-right a { text-decoration: none; border-bottom: 1px solid var(--line); }
+  .foot-right a:hover { color: var(--cream); }
+
+  /* reveal */
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* toast */
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translate(-50%, 20px);
+    background: var(--cream);
+    color: #14110d;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 12px 20px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    z-index: 500;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* responsive */
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-side { order: -1; }
+    .stamp-wrap { width: min(260px, 62vw); }
+    .lore-grid { grid-template-columns: 1fr; }
+    .pointometer { grid-template-columns: 1fr; justify-items: start; }
+    .big-dot-btn { width: min(240px, 66vw); }
+  }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .nav-cta { padding: 9px 14px; font-size: 12px; }
+    .stats { grid-template-columns: 1fr; }
+    .tl-row { grid-template-columns: 1fr; gap: 6px; }
+    .foot-right { text-align: left; }
+  }
+
+  @media (max-width: 560px) {
+    .nav { flex-wrap: wrap; height: auto; padding: 12px 0; row-gap: 6px; }
+    .nav .logo { font-size: 13px; }
+    .nav .nav-cta { margin-left: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Вкусно — и точка<span class="dot">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#lore">Лор</a></li>
+      <li><a href="#canon">Каноны</a></li>
+      <li><a href="#generator">Генератор</a></li>
+      <li><a href="#pointometer">Точкомер</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+    </ul>
+    <a class="nav-cta" href="#generator">Поставить точку</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Фанатский сайт одного мема</p>
+        <h1>
+          Вкусно
+          <span class="line2"><span class="dash">—</span> и точка<span class="point" aria-hidden="true"></span></span>
+        </h1>
+        <p class="hero-sub">
+          Ребрендинг, который случайно стал <strong>национальным жанром речи</strong>.
+          Одна фраза. Одна точка. Ноль возражений.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#generator">
+            Сгенерировать точку
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-ghost" href="#lore">Узнать лор</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="stamp-wrap" aria-hidden="true">
+          <svg class="stamp-ring" viewBox="0 0 200 200">
+            <defs>
+              <path id="circlePath" d="M 100,100 m -86,0 a 86,86 0 1,1 172,0 a 86,86 0 1,1 -172,0" />
+            </defs>
+            <text>
+              <textPath href="#circlePath" startOffset="0%">Вкусно · и точка · вкусно · и точка ·</textPath>
+            </text>
+          </svg>
+          <div class="stamp-center">
+            <div class="big-dot"></div>
+            <small>одобрено точкой</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Вкусно — и точка <i>•</i> Вкусно — и точка <i>•</i> Вкусно — и точка <i>•</i> Вкусно — и точка <i>•</i></span>
+      <span>Вкусно — и точка <i>•</i> Вкусно — и точка <i>•</i> Вкусно — и точка <i>•</i> Вкусно — и точка <i>•</i></span>
+    </div>
+  </div>
+
+  <!-- LORE -->
+  <section id="lore">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Как всё <span class="accent">началось</span></h2>
+        <p class="section-note">Короткая версия: сначала было название. Потом — мем. Потом — этот сайт.</p>
+      </div>
+
+      <div class="lore-grid">
+        <div class="year-card reveal">
+          <p class="year">2022</p>
+          <span class="year-label">Год, когда появилась точка</span>
+        </div>
+
+        <div class="lore-copy reveal">
+          <p class="lead">В 2022 году McDonald’s ушёл из России, а на его месте появилось название, которое невозможно произнести без паузы: «Вкусно — и точка».</p>
+          <p>Интернету хватило одного дня. Фраза оказалась идеальной: в ней есть драма (тире), интрига (пауза) и финальный удар (точка). Её начали вставлять куда угодно — в посты, в споры, в меню, в объяснения с родителями.</p>
+          <p>Так ребрендинг стал мемом, мем стал речевым тиком, а речевой тик — образом жизни. Этот сайт — попытка поставить в этом вопросе точку. Ну, или хотя бы многоточие.</p>
+
+          <div class="stats">
+            <div class="stat"><b>1</b><span>точка</span></div>
+            <div class="stat"><b>∞</b><span>применений</span></div>
+            <div class="stat"><b>0</b><span>возражений</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANON -->
+  <section id="canon" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Каноны <span class="accent">мема</span></h2>
+        <p class="section-note">Шесть правил, которые не обсуждаются. Потому что после точки обсуждать нечего.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <span class="num">01 / ПАУЗА</span>
+          <h3>Тире — это не просто тире</h3>
+          <p>Пауза перед «и точка» должна быть такой, чтобы собеседник успел занервничать.</p>
+          <div class="quote">«Вкусно — … — и точка.»</div>
+        </article>
+
+        <article class="card reveal">
+          <span class="num">02 / ФИНАЛ</span>
+          <h3>Точка закрывает спор</h3>
+          <p>Не «наверное», не «как бы», не «я подумаю». Сказал «и точка» — вопрос исчерпан.</p>
+          <div class="quote">Аргументов больше не требуется.</div>
+        </article>
+
+        <article class="card reveal">
+          <span class="num">03 / УНИВЕРСАЛЬНОСТЬ</span>
+          <h3>Работает с чем угодно</h3>
+          <p>Картошка, дедлайн, понедельник, твой план на вечер. Добавь «— и точка» — и это уже позиция.</p>
+          <div class="quote">«Отпуск в ноябре — и точка.»</div>
+        </article>
+
+        <article class="card featured reveal">
+          <span class="num">04 / ГЛАВНОЕ</span>
+          <h3>Точка не объясняется</h3>
+          <p>Если ты начал объяснять шутку про точку — ты уже проиграл. Точка либо есть, либо нет.</p>
+          <div class="quote">Просто поставь её.</div>
+        </article>
+
+        <article class="card reveal">
+          <span class="num">05 / ДОЗИРОВКА</span>
+          <h3>Одна точка на абзац</h3>
+          <p>Две точки подряд — это уже многоточие с амбициями. Уважай пунктуацию.</p>
+          <div class="quote">Вкусно. И точка. И всё.</div>
+        </article>
+
+        <article class="card reveal">
+          <span class="num">06 / ЧЕСТНОСТЬ</span>
+          <h3>Это всё-таки шутка</h3>
+          <p>Мы любим мем, но не путаем его с обедом. Хотя обед тоже любим. Особенно с картошкой.</p>
+          <div class="quote">С уважением к картошке.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATOR -->
+  <section id="generator" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Генератор <span class="accent">точек</span></h2>
+        <p class="section-note">Выбери тему, нажми кнопку — получи готовую позицию, не требующую доказательств.</p>
+      </div>
+
+      <div class="gen reveal">
+        <div class="gen-top">
+          <span class="gen-label">Тема разговора</span>
+          <div class="chips" role="group" aria-label="Тема фразы">
+            <button class="chip active" data-cat="food" type="button">Еда</button>
+            <button class="chip" data-cat="work" type="button">Работа</button>
+            <button class="chip" data-cat="life" type="button">Жизнь</button>
+            <button class="chip" data-cat="absurd" type="button">Абсурд</button>
+          </div>
+        </div>
+
+        <div class="gen-output" id="genOutput" aria-live="polite">
+          <span class="phrase" id="genPhrase">Картошка фри</span>
+          <span class="tail">— и точка<span class="pt">.</span></span>
+        </div>
+        <p class="gen-hint" id="genHint">Нажми «Ещё точку», если не согласен. Хотя это уже точка.</p>
+
+        <div class="gen-controls">
+          <button class="btn btn-gold" id="genBtn" type="button">Ещё точку <span aria-hidden="true">↻</span></button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">Скопировать</button>
+        </div>
+
+        <div class="gen-history" id="genHistory" aria-label="Последние фразы">
+          <span class="hist-label">Раньше:</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POINTOMETER -->
+  <section id="pointometer" style="padding-top:0">
+    <div class="wrap pointometer">
+      <div class="reveal">
+        <h2>Точкомер</h2>
+        <p>Счётчик точек, поставленных лично тобой. Данные хранятся в браузере, совесть — в тебе.</p>
+        <div class="counter-line">
+          <b id="pointCount">0</b>
+          <span>точек поставлено</span>
+        </div>
+        <p style="margin-top:18px"><button class="reset" id="resetPoints" type="button">Сбросить всё к нулю</button></p>
+      </div>
+
+      <button class="big-dot-btn" id="bigDot" type="button" aria-label="Поставить ещё одну точку">
+        <span class="core" aria-hidden="true"></span>
+        <span class="hint">нажми</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Хроника <span class="accent">точки</span></h2>
+        <p class="section-note">Кратко, по годам. Без лишних запятых.</p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="tl-row">
+          <div class="tl-year">2022</div>
+          <div class="tl-text">Ребрендинг. <b>Название появляется</b> — и интернет тут же начинает с ним играть.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2022</div>
+          <div class="tl-text"><b>Мем рождается в тот же день.</b> Тире становится главным знаком препинания сезона.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2023</div>
+          <div class="tl-text">Фраза выходит за пределы еды: <b>«и точка»</b> теперь про работу, спорт и отношения.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2024</div>
+          <div class="tl-text">Точка становится <b>самостоятельной единицей смысла</b>. Иногда её ставят даже в конце вопроса.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2025</div>
+          <div class="tl-text">Ты открываешь этот сайт. <b>Совпадение?</b> Нет.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">2026</div>
+          <div class="tl-text">Точек стало больше, чем слов. <b>Мы не жалуемся.</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal" style="justify-content:center;text-align:center">
+        <h2>Частые <span class="accent">вопросы</span></h2>
+      </div>
+
+      <div class="faq reveal">
+        <details open>
+          <summary>Это официальный сайт?</summary>
+          <div class="answer">Нет. Это фанатская пародия, сделанная из уважения к мему. Ни одна картошка не пострадала.</div>
+        </details>
+        <details>
+          <summary>Почему именно «и точка»?</summary>
+          <div class="answer">Потому что после неё спорить не о чем. Это самая короткая форма аргумента, известная человечеству.</div>
+        </details>
+        <details>
+          <summary>Сколько точек в названии?</summary>
+          <div class="answer">Одна. Но весит она как три, и это официальная позиция сайта.</div>
+        </details>
+        <details>
+          <summary>Можно ли ставить точку в конце?</summary>
+          <div class="answer">Уже поставили. Дважды. В заголовке и в этом ответе.</div>
+        </details>
+        <details>
+          <summary>А если я не согласен?</summary>
+          <div class="answer">Ты можешь нажать «Ещё точку» в генераторе. Но это не изменит позицию. Потому что это точка.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="logo">Вкусно — и точка<span class="dot">.</span></div>
+      <p>Фанатский сайт мема. Сделано с уважением к картошке и пунктуации. Не является официальным сайтом и не связано с какой-либо сетью заведений.</p>
+    </div>
+    <div class="foot-right">
+      Одна фраза. Одна точка.<br>
+      Ноль возражений.<br>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+<script>
+  // ---------- reveal on scroll ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+
+  // ---------- generator ----------
+  const phrases = {
+    food: [
+      'Картошка фри', 'Нуггеты', 'Соус из пакетика', 'Морс', 'Биг Тейсти',
+      'Пирожок с вишней', 'Мороженое', 'Кофе из автомата', 'Двойная порция'
+    ],
+    work: [
+      'Дедлайн в пятницу', 'Созвон, который можно было письмом', 'Правки от заказчика',
+      'Понедельник', 'Отпуск в ноябре', 'Оценка на ревью', 'Ещё один созвон'
+    ],
+    life: [
+      'Мой план на вечер', '«Я на диете»', 'Этот мем', 'Твоя зарплата',
+      'Очередь в кассу', 'Спорить с интернетом', 'Всё', 'Ничего'
+    ],
+    absurd: [
+      'Тире', 'Пауза перед ответом', 'Точка с запятой', 'Многоточие с амбициями',
+      'Пунктуация', 'Смысл жизни', 'Пустой чат', 'Непрочитанное сообщение'
+    ]
+  };
+
+  const hints = [
+    'Сказано. Обсуждению не подлежит.',
+    'Точка поставлена. Можно расходиться.',
+    'Это позиция. Доказательства не прилагаются.',
+    'Кратко, твёрдо, с тире.',
+    'Возражения принимаются только в виде другой точки.'
+  ];
+
+  let category = 'food';
+  let lastPhrase = '';
+  let history = [];
+
+  const genPhrase = document.getElementById('genPhrase');
+  const genHint = document.getElementById('genHint');
+  const genHistory = document.getElementById('genHistory');
+  const genBtn = document.getElementById('genBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const chips = document.querySelectorAll('.chip');
+
+  function pick(arr) {
+    let value = arr[Math.floor(Math.random() * arr.length)];
+    if (arr.length > 1) {
+      let guard = 0;
+      while (value === lastPhrase && guard < 12) {
+        value = arr[Math.floor(Math.random() * arr.length)];
+        guard++;
+      }
+    }
+    return value;
+  }
+
+  function renderHistory() {
+    genHistory.querySelectorAll('.hist-item').forEach((n) => n.remove());
+    history.slice(-4).forEach((text) => {
+      const tag = document.createElement('span');
+      tag.className = 'hist-item';
+      tag.textContent = text;
+      genHistory.appendChild(tag);
+    });
+  }
+
+  function generate() {
+    const phrase = pick(phrases[category]);
+    lastPhrase = phrase;
+    genPhrase.textContent = phrase;
+    genHint.textContent = hints[Math.floor(Math.random() * hints.length)];
+    history.push(phrase);
+    renderHistory();
+
+    const out = document.getElementById('genOutput');
+    out.animate(
+      [
+        { transform: 'translateY(8px)', opacity: 0 },
+        { transform: 'translateY(0)', opacity: 1 }
+      ],
+      { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
+    );
+  }
+
+  genBtn.addEventListener('click', generate);
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      category = chip.dataset.cat;
+      lastPhrase = '';
+      generate();
+    });
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = genPhrase.textContent + ' — и точка.';
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Скопировано: ' + text);
+    } catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Скопировано'); }
+      catch (e) { showToast('Не получилось скопировать'); }
+      ta.remove();
+    }
+  });
+
+  // ---------- toast ----------
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  // ---------- pointometer ----------
+  const KEY = 'vkusno-points';
+  const pointCount = document.getElementById('pointCount');
+  const bigDot = document.getElementById('bigDot');
+  const resetPoints = document.getElementById('resetPoints');
+
+  function readPoints() {
+    const raw = Number(localStorage.getItem(KEY));
+    return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : 0;
+  }
+
+  function writePoints(value) {
+    try { localStorage.setItem(KEY, String(value)); } catch (e) { /* private mode */ }
+  }
+
+  let points = readPoints();
+  pointCount.textContent = points;
+
+  bigDot.addEventListener('click', (event) => {
+    points += 1;
+    pointCount.textContent = points;
+    writePoints(points);
+
+    const rect = bigDot.getBoundingClientRect();
+    const x = event.clientX || rect.left + rect.width / 2;
+    const y = event.clientY || rect.top + rect.height / 2;
+    spawnDot(x, y);
+
+    bigDot.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(.96)' }, { transform: 'scale(1)' }],
+      { duration: 220, easing: 'ease-out' }
+    );
+
+    if (points === 1) showToast('Первая точка — самая важная');
+    if (points === 100) showToast('Сто точек. Это уже диагноз');
+  });
+
+  function spawnDot(x, y) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const dot = document.createElement('span');
+    dot.style.cssText = `
+      position: fixed; left: ${x}px; top: ${y}px; width: 10px; height: 10px;
+      border-radius: 50%; background: #e8402a; pointer-events: none; z-index: 400;
+      transform: translate(-50%, -50%);
+    `;
+    document.body.appendChild(dot);
+    dot.animate(
+      [
+        { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${(Math.random() - .5) * 160}px), calc(-50% - ${60 + Math.random() * 80}px)) scale(.3)`, opacity: 0 }
+      ],
+      { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' }
+    ).onfinish = () => dot.remove();
+  }
+
+  resetPoints.addEventListener('click', () => {
+    points = 0;
+    pointCount.textContent = '0';
+    writePoints(0);
+    showToast('Обнулено. Как будто ничего и не было');
+  });
+
+  // initialize
+  generate();
+</script>
+</body>
+</html>
